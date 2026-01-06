@@ -4,11 +4,12 @@ import os
 from datetime import datetime
 
 app = Flask(__name__)
-app.secret_key = "apple_secret"
-
-DB_NAME = "database.db"
+app.secret_key = os.environ.get("SECRET_KEY", "apple_secret")
 
 # ================= DATABASE =================
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_NAME = os.path.join(BASE_DIR, "database.db")
 
 def get_db():
     conn = sqlite3.connect(DB_NAME)
@@ -64,6 +65,7 @@ def init_db():
 
     db.commit()
 
+
 # ================= ROUTES =================
 
 @app.route("/")
@@ -113,14 +115,11 @@ def cart():
     return render_template("cart.html", products=products, total=total)
 
 
-# ================= DELETE CART ITEM =================
 @app.route("/remove-from-cart/<int:id>")
 def remove_from_cart(id):
     cart = session.get("cart", [])
-
     if id in cart:
         cart.remove(id)
-
     session["cart"] = cart
     return redirect(url_for("cart"))
 
@@ -203,7 +202,9 @@ def order_detail(order_id):
     )
 
 
-# ================= RUN =================
+# ================= INIT DB =================
+init_db()
+
+# ================= RUN LOCAL =================
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
