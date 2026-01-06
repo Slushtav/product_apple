@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4 fw-bold">📦 Daftar Pesanan</h3>
+
+{% if orders %}
+<div class="card order-card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 order-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Tanggal Pesanan</th>
+                    <th>Total Pesanan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td class="fw-semibold">
+                        Pesanan #{{ order.id }}
+                    </td>
+                    <td class="text-muted">
+                        {{ order.created_at }}
+                    </td>
+                    <td class="text-success fw-bold">
+                        Rp {{ "{:,}".format(order.total).replace(",", ".") }}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('order_detail', order_id=order.id) }}"
+                           class="btn btn-sm btn-primary">
+                            Lihat Detail
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<p class="text-muted">Belum ada pesanan.</p>
+{% endif %}
+
+{% endblock %}

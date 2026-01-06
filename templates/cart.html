@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4 fw-bold">🛒 Keranjang Belanja</h3>
+
+{% if products %}
+
+<div class="card order-card mb-3">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 order-table">
+            <thead>
+                <tr>
+                    <th>Produk</th>
+                    <th>Harga</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in products %}
+                <tr>
+                    <td class="fw-semibold">
+                        {{ p.name }}
+                    </td>
+                    <td class="text-success fw-bold">
+                        Rp {{ "{:,}".format(p.price).replace(",", ".") }}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('remove_from_cart', id=p.id) }}"
+                           class="btn btn-sm btn-danger">
+                            🗑 Hapus
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- TOTAL -->
+<div class="total-box d-flex justify-content-between align-items-center mb-3">
+    <strong>Total Belanja</strong>
+    <span class="fs-5 fw-bold text-success">
+        Rp {{ "{:,}".format(total).replace(",", ".") }}
+    </span>
+</div>
+
+<!-- CHECKOUT -->
+<a href="/checkout" class="btn btn-success w-100">
+    🧾 Checkout Sekarang
+</a>
+
+{% else %}
+<p class="text-muted">Keranjang masih kosong.</p>
+{% endif %}
+
+{% endblock %}

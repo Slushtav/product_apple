@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-2 fw-bold">🧾 Detail Pesanan #{{ order.id }}</h3>
+
+<p class="text-muted mb-4">
+    Dipesan pada <strong>{{ order.created_at }}</strong>
+</p>
+
+<div class="card order-card mb-4">
+    <div class="card-body p-0">
+        <table class="table order-table mb-0">
+            <thead>
+                <tr>
+                    <th>Produk</th>
+                    <th>Harga</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td class="fw-semibold">
+                        {{ item.product_name }}
+                    </td>
+                    <td class="text-success fw-bold">
+                        Rp {{ "{:,}".format(item.price).replace(",", ".") }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="total-box d-flex justify-content-between align-items-center">
+    <strong>Total Pesanan</strong>
+    <span class="fs-5 fw-bold text-success">
+        Rp {{ "{:,}".format(order.total).replace(",", ".") }}
+    </span>
+</div>
+
+<a href="/orders" class="btn btn-outline-dark mt-4">
+    ⬅ Kembali ke Pesanan
+</a>
+
+{% endblock %}

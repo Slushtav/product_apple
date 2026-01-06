@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4 fw-bold">Produk Terbaru Apple</h3>
+
+<style>
+/* Hover animasi */
+.product-card {
+    transition: 0.3s;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+</style>
+
+<div class="row g-4">
+
+    {% for p in products %}
+    <div class="col-md-4">
+        <div class="card h-100 product-card position-relative">
+
+            <!-- BADGE POPULER -->
+            {% if "iPhone" in p.name or "MacBook" in p.name %}
+            <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3">
+                🔥 Populer
+            </span>
+            {% endif %}
+
+            <!-- GAMBAR PRODUK -->
+            <img src="{{ url_for('static', filename='img/' + p.image) }}"
+                 class="card-img-top p-3"
+                 style="height:180px; object-fit:contain;"
+                 alt="{{ p.name }}">
+
+            <!-- BODY -->
+            <div class="card-body text-center">
+
+                <h5 class="card-title fw-semibold">
+                    {{ p.name }}
+                </h5>
+
+                <!-- RATING -->
+                <div class="text-warning mb-2">
+                    ★★★★☆ <small class="text-muted">(4.8)</small>
+                </div>
+
+                <!-- HARGA ASLI SAJA -->
+                <p class="fw-bold fs-5 text-dark mb-3">
+                    Rp {{ "{:,}".format(p.price).replace(",", ".") }}
+                </p>
+
+                <!-- TOMBOL -->
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('product_detail', id=p.id) }}"
+                       class="btn btn-outline-dark btn-sm">
+                        Lihat Detail
+                    </a>
+
+                    <a href="{{ url_for('add_to_cart', id=p.id) }}"
+                       class="btn btn-dark btn-sm">
+                        🛒 Tambah ke Keranjang
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

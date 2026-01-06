@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4 fw-bold">📱 Detail Produk</h3>
+
+<div class="row g-4 align-items-center">
+
+    <!-- GAMBAR PRODUK -->
+    <div class="col-md-6">
+        <div class="card product-card p-3 text-center position-relative">
+
+            <!-- BADGE PALING POPULER -->
+            {% if "iPhone" in product.name or "MacBook" in product.name %}
+            <span class="badge bg-danger position-absolute top-0 start-0 m-3">
+                🔥 Paling Populer
+            </span>
+            {% endif %}
+
+            <img src="{{ url_for('static', filename='img/' ~ product.image) }}"
+                 class="img-fluid rounded"
+                 alt="{{ product.name }}">
+        </div>
+    </div>
+
+    <!-- INFO PRODUK -->
+    <div class="col-md-6">
+        <div class="card product-card p-4 h-100">
+
+            <!-- NAMA -->
+            <h4 class="fw-bold mb-2">{{ product.name }}</h4>
+
+            <!-- RATING -->
+            <div class="text-warning mb-3">
+                ★★★★☆ <span class="text-muted fs-6">(4.5)</span>
+            </div>
+
+            <!-- DESKRIPSI -->
+            <p class="text-muted">
+                {{ product.description }}
+            </p>
+
+            <!-- HARGA -->
+            <h5 class="fw-bold text-success mb-4">
+                Rp {{ "{:,}".format(product.price).replace(",", ".") }}
+            </h5>
+
+            <!-- ================= SPESIFIKASI ================= -->
+            <h6 class="fw-bold mb-3">📋 Spesifikasi Produk</h6>
+
+            <ul class="list-group list-group-flush mb-4">
+
+                {% if "iPhone" in product.name %}
+                <li class="list-group-item">📱 Layar: 6.1 inci Super Retina XDR</li>
+                <li class="list-group-item">⚡ Prosesor: Apple A17 Pro</li>
+                <li class="list-group-item">📸 Kamera: 48 MP + 12 MP</li>
+                <li class="list-group-item">🔋 Baterai: Hingga 23 jam video</li>
+                <li class="list-group-item">💾 Storage: 256 GB</li>
+                <li class="list-group-item">📱 Sistem Operasi: iOS</li>
+
+                {% elif "iPad" in product.name %}
+                <li class="list-group-item">📱 Layar: 12.9 inci Liquid Retina XDR</li>
+                <li class="list-group-item">⚡ Prosesor: Apple M2</li>
+                <li class="list-group-item">📸 Kamera: 12 MP Wide</li>
+                <li class="list-group-item">🔋 Baterai: Hingga 10 jam</li>
+                <li class="list-group-item">💾 Storage: 256 GB</li>
+                <li class="list-group-item">🖥 Sistem Operasi: iPadOS</li>
+
+                {% elif "MacBook" in product.name %}
+                <li class="list-group-item">🖥 Layar: 13.6 inci Liquid Retina</li>
+                <li class="list-group-item">⚡ Prosesor: Apple M5</li>
+                <li class="list-group-item">💾 RAM: 8 GB</li>
+                <li class="list-group-item">📦 Storage: 256 GB SSD</li>
+                <li class="list-group-item">🔋 Baterai: Hingga 18 jam</li>
+                <li class="list-group-item">💻 Sistem Operasi: macOS</li>
+
+                {% else %}
+                <li class="list-group-item">📦 Spesifikasi belum tersedia</li>
+                {% endif %}
+
+            </ul>
+
+            <!-- TOMBOL -->
+            <div class="d-grid gap-2">
+                <a href="{{ url_for('add_to_cart', id=product.id) }}"
+                   class="btn btn-dark">
+                    🛒 Tambah ke Keranjang
+                </a>
+
+                <a href="{{ url_for('index') }}"
+                   class="btn btn-outline-dark">
+                    ⬅ Kembali ke Beranda
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,258 @@
+/* ===== GLOBAL ===== */
+body {
+    background-color: #f5f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Helvetica, Arial, sans-serif;
+    color: #1d1d1f;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.navbar:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+
+.navbar-brand {
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+/* NAVBAR BUTTON */
+.navbar .btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.navbar .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(255,255,255,0.15);
+}
+
+/* NAVBAR BUTTON UNDERLINE ANIMATION */
+.navbar .btn::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0%;
+    height: 2px;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.navbar .btn:hover::after {
+    width: 80%;
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+    animation: fadeSlide 0.4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+/* ===== BADGE ===== */
+.badge {
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+}
+
+/* ===== CARD BODY ===== */
+.card-body h5 {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.card-body p {
+    margin-bottom: 8px;
+}
+
+/* ===== RATING ===== */
+.text-warning {
+    font-size: 0.9rem;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    border-radius: 12px;
+    font-size: 0.9rem;
+    transition: all 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+.btn-dark {
+    background-color: #1d1d1f;
+    border: none;
+}
+
+.btn-dark:hover {
+    background-color: #000000;
+}
+
+.btn-outline-dark {
+    border-color: #1d1d1f;
+    color: #1d1d1f;
+}
+
+.btn-outline-dark:hover {
+    background-color: #1d1d1f;
+    color: #ffffff;
+}
+
+/* ===== CARD (GENERAL) ===== */
+.card {
+    border-radius: 14px;
+    transition: all 0.3s ease;
+    animation: fadeSlide 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+}
+
+.card-body strong {
+    font-weight: 600;
+}
+
+/* ===== TOTAL BOX ===== */
+.total-box {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.total-box:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.02);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+/* ===== ORDER STATUS BADGE ===== */
+.order-badge {
+    background-color: #28a745;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+}
+
+/* ================= ORDER PAGE ================= */
+.order-card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: fadeSlide 0.4s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px rgba(0,0,0,0.15);
+}
+
+.order-table thead {
+    background: linear-gradient(135deg, #111, #333);
+    color: white;
+}
+
+.order-table th,
+.order-table td {
+    padding: 16px;
+    vertical-align: middle;
+}
+
+.order-table tbody tr {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.order-table tbody tr:hover {
+    background-color: #f5f5f7;
+    transform: scale(1.01);
+}
+
+.order-table .btn {
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 14px;
+}
+
+/* ===== PAGE ANIMATION ===== */
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    margin-top: 60px;
+    padding: 20px 0;
+    text-align: center;
+    color: #6e6e73;
+    font-size: 0.85rem;
+}
+
+/* ===== DELETE =====*/
+.btn-danger {
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    transform: scale(1.05);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+/* ===== POPULER =====*/
+.badge.bg-danger {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
